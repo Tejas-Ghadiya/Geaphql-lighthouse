@@ -40,7 +40,8 @@ final readonly class UpdatePostMutation
             }
             
             // Store new image
-            $newPath = $args['input']['image']->store('posts', 'public');
+            $newPath = $imagePath = Storage::url( $args['input']['image']->store('posts', 'public') );
+            
             $post->image = $newPath; // Store relative path only
         }
 
